@@ -21,7 +21,7 @@
 }
 
 .pf-c-page__header-brand-link a::after {
-  content: 'Partner Portal';
+  content: 'Partner Consent Portal';
   color: #ffffff;
   font-size: 20px;
   font-weight: 600;

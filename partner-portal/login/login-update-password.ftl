@@ -39,7 +39,7 @@
                 class="logo"
             />
 
-            <h2 class="title">Partner Portal</h2>
+            <h2 class="title">Partner Consent Portal</h2>
 
             <p class="subtitle">
               Update your password

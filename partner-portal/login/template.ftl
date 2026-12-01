@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- ✅ Your custom title -->
-    <title>Partner Portal</title>
+    <title>Partner Consent Portal</title>
     <!-- OR dynamic -->
-    <!-- <title>${msg("loginTitle", "Partner Portal")}</title> -->
+    <!-- <title>${msg("loginTitle", "Partner Consent Portal")}</title> -->
 
     <link rel="icon" href="${url.resourcesPath}/img/favicon.png" type="image/png" />
 
