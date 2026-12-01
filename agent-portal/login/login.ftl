@@ -52,13 +52,13 @@
             <form id="kc-form-login" action="${url.loginAction}" method="post">
 
               <div class="field">
-                <label for="username">Email</label>
+                <label for="username"><#if !realm.loginWithEmailAllowed>${msg("username")}<#elseif !realm.registrationEmailAsUsername>${msg("usernameOrEmail")}<#else>${msg("email")}</#if></label>
                 <input
                   id="username"
                   type="text"
                   name="username"
                   value="${(login.username!'')}"
-                  autocomplete="email"
+                  autocomplete="username"
                   required
                 />
               </div>
