@@ -1,39 +1,73 @@
+<#-- OAN Ethiopia staff portal. The page around the card is here; each page supplies the card's content. -->
 <#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true displayRequiredFields=false displayWide=false showAnotherWayIfPresent=true>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <!-- ✅ Your custom title -->
-    <title>Staff Portal</title>
-    <!-- OR dynamic -->
-    <!-- <title>${msg("loginTitle", "Staff Portal")}</title> -->
-
-    <link rel="icon" href="${url.resourcesPath}/img/favicon.png" type="image/png" />
-
-    <!-- Keycloak default styles -->
-    <#if properties.styles?has_content>
-        <#list properties.styles?split(' ') as style>
-            <link href="${url.resourcesPath}/${style}" rel="stylesheet" />
-        </#list>
-    </#if>
-
-    <!-- Your custom CSS -->
-    <link href="${url.resourcesPath}/css/styles.css" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff Sign In | OpenAgriNet Ethiopia</title>
+  <link rel="icon" href="${url.resourcesPath}/img/oan-logo.png" type="image/png">
+  <link rel="stylesheet" href="${url.resourcesPath}/css/styles.css">
 </head>
+<body class="${bodyClass}">
+  <svg class="trail" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C 250 100, 450 90, 700 55 S 1050 20, 1200 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 8"/>
+  </svg>
 
-<body class="${bodyClass!}">
-
-    <#-- Show messages like errors -->
-    <#if displayMessage && message?has_content>
-        <div class="alert ${message.type}">
-            ${kcSanitize(message.summary)?no_esc}
+  <main>
+    <section class="intro">
+      <div class="ministry">
+        <span class="seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 22 16 8"/>
+            <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
+            <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
+            <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
+            <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/>
+          </svg>
+        </span>
+        <div>
+          <p class="ministry-name">Ministry of Agriculture</p>
+          <p class="ministry-country">Federal Democratic Republic of Ethiopia</p>
         </div>
-    </#if>
+      </div>
 
-    <#-- Main content injected from login.ftl -->
-    <#nested "form">
+      <h1>Welcome to OpenAgriNet Ethiopia</h1>
+
+      <div class="about">
+        <p class="portal">OpenAgriNet — Staff Portal</p>
+        <p class="tagline">Your gateway to access OAN modules and functionality.</p>
+      </div>
+
+      <p class="official">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3Z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+        Official Portal - Secure Access
+      </p>
+    </section>
+
+    <section class="signin">
+      <div class="signin-box">
+        <span class="badge">Staff Sign-In</span>
+        <div class="card">
+          <div class="brand">
+            <img src="${url.resourcesPath}/img/oan-logo.png" alt="OAN" width="125" height="44">
+            <span>Ethiopia</span>
+          </div>
+
+          <#if displayMessage && message?has_content>
+            <p class="alert alert-${message.type}" role="alert">${kcSanitize(message.summary)?no_esc}</p>
+          </#if>
+
+          <#nested "form">
+
+          <p class="powered">Powered by OAN</p>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
 </#macro>
