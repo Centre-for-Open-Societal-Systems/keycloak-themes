@@ -57,11 +57,18 @@
             <span>Ethiopia</span>
           </div>
 
+          <#-- Keycloak's own pages (profile, one-time code, errors) supply their title here;
+               the pages in this theme write their own and leave it empty. -->
+          <#assign header><#nested "header"></#assign>
+          <#if header?markup_string?trim?has_content><h2>${header}</h2></#if>
+
           <#if displayMessage && message?has_content>
             <p class="alert alert-${message.type}" role="alert">${kcSanitize(message.summary)?no_esc}</p>
           </#if>
 
           <#nested "form">
+
+          <#if displayInfo><div class="info"><#nested "info"></div></#if>
 
           <p class="powered">Powered by OAN</p>
         </div>

@@ -151,3 +151,37 @@ a:hover { text-decoration: underline; }
 
 .field-error { margin: -10px 0 16px; font-size: 13px; color: #b91c1c; }
 .back { display: block; margin-bottom: 20px; }
+
+/* Keycloak's own pages use its markup and class names, not this theme's. */
+:where(.card) :where(p) { margin-bottom: 12px; font-size: 14px; }
+:where(.card) :where(ol, ul) { margin-bottom: 16px; padding-left: 20px; font-size: 14px; }
+.card img { max-width: 100%; }
+.card .pf-c-form__label, .card .control-label { display: inline-block; }
+.card input[type='email'], .card input[type='tel'], .card input[type='number'], .card select, .card textarea {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 13px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+.card .kc-feedback-text { display: block; margin: -12px 0 16px; font-size: 13px; color: #b91c1c; }
+.card .pf-c-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px solid #0b7a55;
+  border-radius: 8px;
+  background: #fff;
+  color: #0b7a55;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.card .pf-m-primary { background: #0b7a55; color: #fff; }
+.card .pf-m-primary:hover { background: #096647; }
+.card .pf-c-button:focus-visible { outline: 2px solid #e9b949; outline-offset: 2px; }
+.info { text-align: center; }
