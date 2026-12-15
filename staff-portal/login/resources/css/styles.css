@@ -4,19 +4,9 @@ body {
   position: relative;
   min-height: 100vh;
   overflow-x: hidden;
-  background: linear-gradient(to bottom, #0a3524, #046a47);
+  background: url("../img/background.jpg") center / cover no-repeat, linear-gradient(to bottom, #0a3524, #046a47);
   font-family: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
   color: #fff;
-}
-
-.trail {
-  position: absolute;
-  top: 25%;
-  left: 0;
-  width: 100%;
-  height: 128px;
-  color: rgba(233, 185, 73, 0.7);
-  pointer-events: none;
 }
 
 main {
@@ -44,8 +34,8 @@ main {
 .ministry-country { font-size: 13px; font-weight: 500; }
 
 h1 { max-width: 440px; margin-top: 64px; font-size: 42px; line-height: 1.2; letter-spacing: -0.01em; }
-.about { max-width: 380px; margin-top: 128px; }
-.portal { font-size: 14px; font-weight: 500; color: #e9b949; }
+.about { max-width: 380px; margin-top: max(24px, calc(52vh - 235px)); }
+.portal { font-size: 14px; font-weight: 500; color: #f3cb63; }
 .tagline { margin-top: 8px; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
 .official {
   display: flex;
@@ -55,7 +45,7 @@ h1 { max-width: 440px; margin-top: 64px; font-size: 42px; line-height: 1.2; lett
   padding-top: 40px;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .signin { align-items: center; justify-content: center; }

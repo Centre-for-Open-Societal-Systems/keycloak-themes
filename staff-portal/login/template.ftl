@@ -11,10 +11,6 @@
   <link rel="stylesheet" href="${url.resourcesPath}/css/styles.css">
 </head>
 <body class="${bodyClass}">
-  <svg class="trail" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 60 C 250 100, 450 90, 700 55 S 1050 20, 1200 50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 8"/>
-  </svg>
-
   <main>
     <section class="intro">
       <div class="ministry">
