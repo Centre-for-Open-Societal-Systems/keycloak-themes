@@ -60,7 +60,8 @@ pipeline {
                         env.IMAGE_TAG = "${baseVersion}-${branchSlug}.${env.BUILD_NUMBER}"
                     }
 
-                    env.FULL_IMAGE = "${env.IMAGE_REGISTRY}/${env.ECR_REPO}:${env.IMAGE_TAG}"
+                    env.ALLOW_OVERWRITE = (params.allow_overwrite == true) ? 'true' : 'false'
+                    env.FULL_IMAGE      = "${env.IMAGE_REGISTRY}/${env.ECR_REPO}:${env.IMAGE_TAG}"
                     env.GIT_COMMIT = sh(returnStdout: true, script: 'git rev-parse --verify HEAD').trim()
                     env.GIT_URL    = sh(returnStdout: true, script: 'git config --get remote.origin.url || true').trim()
                     echo "Building Keycloak image ${env.FULL_IMAGE} from commit ${env.GIT_COMMIT}"
@@ -90,7 +91,7 @@ pipeline {
                                 --tags Key=owner,Value=keycloak-themes Key=naming,Value=eoan-standard >/dev/null
 
                         # Never silently replace a published tag: deployments pin these for rollback.
-                        if [ "${allow_overwrite}" != "true" ]; then
+                        if [ "${ALLOW_OVERWRITE:-false}" != "true" ]; then
                             if aws ecr describe-images \
                                 --region "$AWS_REGION" \
                                 --repository-name "$ECR_REPO" \
