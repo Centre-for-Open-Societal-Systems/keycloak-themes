@@ -6,15 +6,16 @@ pipeline {
         timeout(time: 30, unit: 'MINUTES')
     }
 
-    // Manual/parameterized build (mirrors .github/workflows/build-publish.yml):
-    // Bitnami Keycloak base with OpenG2P themes baked in, rebuilt only when a theme changes,
-    // tagged with a hand-chosen `g2pN` suffix -> <IMAGE_REGISTRY>/<ECR_REPO>:<BASE_TAG>-<g2p_version>.
+    // Parameterized & automatic PR-merge build:
+    // Bitnami Keycloak base with OpenG2P themes baked in,
+    // tagged as <BASE_TAG>-<version> (when `version` is provided) or
+    // <BASE_TAG>-<branch>-<BUILD_NUMBER> on automatic branch/PR-merge builds.
     parameters {
         string(
-            name: 'g2p_version',
+            name: 'version',
             defaultValue: '',
             trim: true,
-            description: 'OpenG2P tag suffix, as g2pN (e.g. g2p2). Published image is <BASE_TAG>-<g2p_version>. Pick the next unused number: existing tags are rollback points and are never overwritten.'
+            description: 'Optional tag suffix (e.g. oan1, v1). Leave blank on automatic builds to use <branch>-<BUILD_NUMBER>. Published tag is <BASE_TAG>-<suffix>.'
         )
         booleanParam(
             name: 'allow_overwrite',
@@ -37,9 +38,14 @@ pipeline {
             steps {
                 checkout scm
                 script {
-                    def v = (params.g2p_version ?: '').trim()
-                    if (!(v ==~ /^g2p[0-9]+$/)) {
-                        error("g2p_version must match 'g2pN' (e.g. g2p1, g2p2); got '${v}'")
+                    def v = (params.version ?: '').trim()
+                    if (v) {
+                        if (!(v ==~ /^[A-Za-z0-9_.-]+$/)) {
+                            error("version must contain only [A-Za-z0-9_.-]; got '${v}'")
+                        }
+                    } else {
+                        def branch = (env.BRANCH_NAME ?: 'build').replaceAll(/[^A-Za-z0-9_.-]/, '-')
+                        v = "${branch}-${env.BUILD_NUMBER}"
                     }
                     env.IMAGE_TAG  = "${env.BASE_TAG}-${v}"
                     env.FULL_IMAGE = "${env.IMAGE_REGISTRY}/${env.ECR_REPO}:${env.IMAGE_TAG}"
@@ -71,7 +77,7 @@ pipeline {
                                 --region "$AWS_REGION" \
                                 --repository-name "$ECR_REPO" \
                                 --image-ids imageTag="$IMAGE_TAG" >/dev/null 2>&1; then
-                                echo "ERROR: ${FULL_IMAGE} already exists. Tags are immutable rollback points -- pick the next g2pN, or re-run with allow_overwrite=true." >&2
+                                echo "ERROR: ${FULL_IMAGE} already exists. Tags are immutable rollback points -- pick a new version, or re-run with allow_overwrite=true." >&2
                                 exit 1
                             fi
                         fi
