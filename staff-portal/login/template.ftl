@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Staff Sign In | OpenAgriNet Ethiopia</title>
-  <link rel="icon" href="${url.resourcesPath}/img/oan-logo.png" type="image/png">
+  <link rel="icon" href="${url.resourcesPath}/img/oan-icon.png" type="image/png">
   <link rel="stylesheet" href="${url.resourcesPath}/css/styles.css">
 </head>
 <body class="${bodyClass}">
