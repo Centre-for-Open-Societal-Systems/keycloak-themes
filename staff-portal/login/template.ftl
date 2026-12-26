@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Staff Sign In | OpenAgriNet Ethiopia</title>
-  <link rel="icon" href="${url.resourcesPath}/img/oan-logo.png" type="image/png">
+  <link rel="icon" href="${url.resourcesPath}/img/arti-icon.png" type="image/png">
   <link rel="stylesheet" href="${url.resourcesPath}/css/styles.css">
 </head>
 <body class="${bodyClass}">
@@ -49,8 +49,7 @@
         <span class="badge">Staff Sign-In</span>
         <div class="card">
           <div class="brand">
-            <img src="${url.resourcesPath}/img/oan-logo.png" alt="OAN" width="125" height="44">
-            <span>Ethiopia</span>
+            <img src="${url.resourcesPath}/img/arti-logo.png" alt="Ethiopian Agricultural and Rural Transformation Institute" width="300" height="109">
           </div>
 
           <#-- Keycloak's own pages (profile, one-time code, errors) supply their title here;

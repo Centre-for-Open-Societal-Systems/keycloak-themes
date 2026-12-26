@@ -71,8 +71,8 @@ h1 { max-width: 440px; margin-top: 64px; font-size: 42px; line-height: 1.2; lett
   color: #111827;
 }
 
-.brand { display: flex; align-items: center; justify-content: center; gap: 8px; }
-.brand span { font-size: 17px; font-weight: 800; text-transform: uppercase; color: #046a47; }
+.brand { display: flex; align-items: center; justify-content: center; }
+.brand img { max-width: 100%; height: auto; }
 h2 { margin: 16px 0 28px; font-size: 20px; text-align: center; }
 
 label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151; }
