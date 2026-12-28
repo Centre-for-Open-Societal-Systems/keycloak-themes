@@ -7,8 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Partner Sign In | OpenAgriNet Ethiopia</title>
-  <link rel="icon" href="${url.resourcesPath}/img/arti-favicon.png" type="image/png">
-  <link rel="stylesheet" href="${url.resourcesPath}/css/styles.css">
+  <link rel="icon" href="${url.resourcesPath}/img/arti-icon.png" type="image/png">
+  <#if properties.styles?has_content>
+    <#list properties.styles?split(' ') as style>
+      <link rel="stylesheet" href="${url.resourcesPath}/${style}">
+    </#list>
+  </#if>
 </head>
 <body class="${bodyClass}">
   <main>
@@ -49,19 +53,44 @@
         <span class="badge">Partner Sign-In</span>
         <div class="card">
           <div class="brand">
-            <img src="${url.resourcesPath}/img/arti-logo.png" alt="Ethiopian Agricultural and Rural Transformation Institute (ARTI)" width="240" height="47">
+            <img src="${url.resourcesPath}/img/arti-logo.png" alt="Ethiopian Agricultural and Rural Transformation Institute (ARTI)" width="300" height="109">
           </div>
 
-          <#-- Keycloak's own pages (profile, one-time code, errors) supply their title here;
-               the pages in this theme write their own and leave it empty. -->
+          <#if realm.internationalizationEnabled && locale.supported?size gt 1>
+            <nav class="locales" aria-label="${msg("languages")}">
+              <#list locale.supported as l>
+                <a href="${l.url}"<#if l.label == locale.current> aria-current="true"</#if>>${l.label}</a>
+              </#list>
+            </nav>
+          </#if>
+
+          <#-- The page's title: this theme's pages and Keycloak's own both supply it here. -->
           <#assign header><#nested "header"></#assign>
           <#if header?markup_string?trim?has_content><h2>${header}</h2></#if>
 
-          <#if displayMessage && message?has_content>
+          <#-- Who is signing in, on the steps after the username has been given. -->
+          <#if auth?has_content && auth.showUsername() && !auth.showResetCredentials()>
+            <#nested "show-username">
+            <p class="attempted">
+              <span>${auth.attemptedUsername}</span>
+              <a href="${url.loginRestartFlowUrl}">${msg("restartLoginTooltip")}</a>
+            </p>
+          </#if>
+
+          <#-- App-initiated actions do not warn about having to complete the action during login. -->
+          <#if displayMessage && message?has_content && (message.type != 'warning' || !isAppInitiatedAction??)>
             <p class="alert alert-${message.type}" role="alert">${kcSanitize(message.summary)?no_esc}</p>
           </#if>
 
           <#nested "form">
+
+          <#if auth?has_content && auth.showTryAnotherWayLink()>
+            <form class="another-way" action="${url.loginAction}" method="post">
+              <button type="submit" name="tryAnotherWay" value="on">${msg("doTryAnotherWay")}</button>
+            </form>
+          </#if>
+
+          <#nested "socialProviders">
 
           <#if displayInfo><div class="info"><#nested "info"></div></#if>
 

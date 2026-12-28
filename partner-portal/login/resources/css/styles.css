@@ -71,8 +71,8 @@ h1 { max-width: 440px; margin-top: 64px; font-size: 42px; line-height: 1.2; lett
   color: #111827;
 }
 
-.brand { display: flex; align-items: center; justify-content: center; gap: 8px; }
-.brand img { mix-blend-mode: multiply; } /* the logo file has a white background */
+.brand { display: flex; align-items: center; justify-content: center; }
+.brand img { max-width: 100%; height: auto; }
 h2 { margin: 16px 0 28px; font-size: 20px; text-align: center; }
 
 label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151; }
@@ -129,6 +129,13 @@ a:hover { text-decoration: underline; }
 .alert-success, .alert-info { background: #ecfdf5; color: #065f46; }
 
 .providers { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; text-align: center; }
+.providers p { font-size: 13px; color: #4b5563; }
+.providers a { padding: 12px; border: 1px solid #0b7a55; border-radius: 8px; background: #fff; }
+.locales { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-bottom: 12px; }
+.locales a[aria-current] { color: #111827; }
+.attempted { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -16px 0 20px; font-size: 14px; }
+.another-way { margin-top: 16px; text-align: center; }
+.another-way button { border: 0; background: none; color: #0b7a55; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .powered { margin-top: 24px; font-size: 17px; font-weight: 700; text-align: center; color: #6b7280; }
 
 @media (max-width: 960px) {
